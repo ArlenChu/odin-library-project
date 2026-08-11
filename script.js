@@ -11,25 +11,26 @@ class Book {
 
     createCardElement() {
         const card = document.createElement("div");
-        card.appendChild("id", this.id);
-        card.appendChild("title", this.title);
-        card.appendChild("author", this.author);
-        card.appendChild("noPages", this.noPages);
-        card.appendChild("read", this.read);
+        card.appendChild(createdescription("id", this.id));
+        card.appendChild(createdescription("title", this.title));
+        card.appendChild(createdescription("author", this.author));
+        card.appendChild(createdescription("noPages", this.noPages));
+        card.appendChild(createdescription("read", this.read));
         return card;
     }
 }
 
 function createdescription(infoOf, info) {
     const description = document.createElement("p");
-    description.textContent = `${infoOf}: ${this.info}`;
+    description.textContent = `${infoOf}: ${info}`;
+    return description;
 }
 
 function addBookToLibrary(title, author, noPages, read = false) {
-    myLibrary.push(Book(title, author, noPages, read));
+    myLibrary.push(new Book(title, author, noPages, read));
 }
 
-function displayLibrary {
+function displayLibrary() {
     const body = document.querySelector("body");
     for (const book of myLibrary) {
         body.appendChild(book.createCardElement())
