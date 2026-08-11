@@ -24,7 +24,15 @@ class Book {
             myLibrary = myLibrary.filter(book => book.id !== this.id);
             displayLibrary();
         });
-        card.appendChild(removeButton);
+        card.appendChild(removeButton)
+        const readButton = document.createElement("button");
+        readButton.classList.add("readButton")
+        readButton.textContent = "Read";
+        readButton.addEventListener("click", () => {
+            this.read = !this.read;
+            displayLibrary();
+        });
+        card.appendChild(readButton);
         return card;
     }
 
