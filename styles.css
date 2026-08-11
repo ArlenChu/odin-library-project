@@ -25,3 +25,10 @@ body {
     gap: 1vw;
     margin-left: 1vw;
 }
+
+.removeButton {
+    background-color: red;
+    color: white;
+    border: 1px solid black;
+    border-radius: 1rem;
+}
