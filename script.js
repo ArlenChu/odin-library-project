@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 
 class Book {
     constructor(title, author, noPages, read = false) {
@@ -11,13 +11,23 @@ class Book {
 
     createCardElement() {
         const card = document.createElement("div");
+        card.classList.add("card")
         card.appendChild(createdescription("id", this.id));
         card.appendChild(createdescription("title", this.title));
         card.appendChild(createdescription("author", this.author));
         card.appendChild(createdescription("noPages", this.noPages));
         card.appendChild(createdescription("read", this.read));
+        const removeButton = document.createElement("button");
+        removeButton.classList.add("removeButton")
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", () => {
+            myLibrary = myLibrary.filter(book => book.id !== this.id);
+            displayLibrary();
+        });
+        card.appendChild(removeButton);
         return card;
     }
+
 }
 
 function createdescription(infoOf, info) {
@@ -32,7 +42,16 @@ function addBookToLibrary(title, author, noPages, read = false) {
 
 function displayLibrary() {
     const body = document.querySelector("body");
+    const grid = document.querySelector("#grid");
+    grid.remove();
+    const newgrid = document.createElement("div");
+    body.appendChild(newgrid);
+    newgrid.id = "grid";
     for (const book of myLibrary) {
-        body.appendChild(book.createCardElement())
+        newgrid.appendChild(book.createCardElement())
     }
 }
+
+
+addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295)
+displayLibrary()
