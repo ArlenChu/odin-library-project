@@ -9,8 +9,26 @@
 </head>
 <body>
     <div id="sidebar">
-        <button>add book</button>
+        <button id="new-book-btn">add book</button>
     </div>
     <div id="grid"></div>
+    <dialog id="book-form-dialog">
+        <form id="book-form">
+            <label for="title">Title:</label>
+            <input type="text" id="title" required>
+
+            <label for="author">Author:</label>
+            <input type="text" id="author" required>
+
+            <label for="pages">Pages:</label>
+            <input type="number" id="pages" required>
+
+            <label for="read">Have you read it?</label>
+            <input type="checkbox" id="read">
+
+            <button type="submit">Submit Book</button>
+            <button type="button" id="close-dialog-btn">Cancel</button>
+        </form>
+    </dialog>
 </body>
 </html>
