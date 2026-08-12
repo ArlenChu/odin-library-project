@@ -77,7 +77,7 @@ closeDialogBtn.addEventListener('click', () => {
     dialog.close();
 });
 
-bookForm.addEventListener('sumbit', (event) => {
+bookForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const titleValue = document.querySelector('#title').value;
